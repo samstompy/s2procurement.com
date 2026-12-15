@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — S² Procurement</title><meta name="description" content="Request a free cost review from S² Procurement.">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap"><nav><a class="brand" href="index.html">S<sup>2</sup> Procurement</a><div class="links">
+<a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a class="cta" href="contact.html">Free Cost Review</a></div></nav></div></header>
+
+<main><div class="wrap"><div class="page-head"><div class="eyebrow">Contact</div><h1>Start with a free cost review.</h1><p>Tell us a little about your business and supplier spend. If there's a real opportunity, we'll say so. If not, we'll tell you that too.</p></div>
+<div class="two" style="grid-template-columns:1fr 1fr;padding-bottom:72px"><div class="det"><div><div class="k">Email</div><div>sastompel@gmail.com</div></div><div><div class="k">Based in</div><div>Miami, Florida</div></div><div><div class="k">Languages</div><div>English · Russian · Chinese</div></div></div>
+<form id="cf"><div class="row"><div class="f"><label for="n">Full name</label><input id="n" name="name" required></div><div class="f"><label for="c">Company</label><input id="c" name="company" required></div></div>
+<div class="row"><div class="f"><label for="e">Email</label><input id="e" name="email" type="email" required></div><div class="f"><label for="s">Annual supplier spend</label><select id="s" name="spend"><option>Under $250K</option><option>$250K – $1M</option><option>$1M – $5M</option><option>$5M+</option><option>Not sure</option></select></div></div>
+<div class="f"><label for="m">What's driving the inquiry?</label><textarea id="m" name="message" placeholder="Optional"></textarea></div>
+<button class="btn" type="submit">Request my free cost review</button><div class="small">No cost or obligation for the initial review.</div></form></div></div></main><script>
+const ENDPOINT=""; // paste your Formspree URL here, e.g. https://formspree.io/f/xxxxxxxx
+const TO="sastompel@gmail.com";
+document.getElementById("cf").addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.target,b=f.querySelector("button"),d=Object.fromEntries(new FormData(f));
+ if(ENDPOINT){b.disabled=true;b.textContent="Sending…";
+  try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+   if(r.ok){f.innerHTML='<h3>Thank you.</h3><p>Your request was sent. We\'ll be in touch shortly.</p>';return}}catch(_){}
+  b.disabled=false;b.textContent="Something went wrong. Try again";return}
+ const body=`Name: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nAnnual supplier spend: ${d.spend}\n\n${d.message||""}`;
+ location.href=`mailto:${TO}?subject=${encodeURIComponent("Cost review request: "+d.company)}&body=${encodeURIComponent(body)}`;
+});</script><footer><div class="wrap"><div>© 2026 S² Procurement · Miami, Florida</div><div>Performance-based procurement consulting</div></div></footer></body></html>
