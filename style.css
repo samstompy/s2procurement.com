@@ -7,7 +7,7 @@ a{color:inherit}.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px;flex-wrap:wrap}
-.brand{font:600 21px 'Fraunces',Georgia,serif;text-decoration:none}.brand sup{font-size:12px}
+.brand{font:600 21px 'Fraunces',Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:11px}.brand .mark{width:36px;height:36px;flex-shrink:0}
 .links{display:flex;align-items:center;gap:28px}
 .links a{text-decoration:none;font-size:14px;color:var(--soft);padding-bottom:2px;border-bottom:1px solid transparent}
 .links a:hover,.links a[aria-current]{border-color:var(--brass);color:var(--ink)}
